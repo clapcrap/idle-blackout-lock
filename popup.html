@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: system-ui, sans-serif; width: 260px; margin: 0; padding: 16px; color: #111; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  p { font-size: 13px; color: #444; margin: 4px 0 12px; }
+  label { font-size: 13px; display: block; margin: 8px 0 4px; }
+  select { width: 100%; font-size: 14px; padding: 7px; box-sizing: border-box; }
+  button { display: block; width: 100%; padding: 9px; margin-top: 8px; border: 0; border-radius: 6px; font-size: 14px; cursor: pointer; }
+  #lock { background: #000; color: #fff; }
+  #settings { background: #eee; color: #111; }
+  .saved { font-size: 12px; color: #0a7d2c; min-height: 16px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>Idle Blackout Lock</h1>
+<p id="status">読み込み中…</p>
+<label for="idle">無操作時間</label>
+<select id="idle">
+  <option value="60">1分</option>
+  <option value="180">3分</option>
+  <option value="300">5分</option>
+  <option value="600">10分</option>
+  <option value="900">15分</option>
+  <option value="1800">30分</option>
+  <option value="3600">60分</option>
+</select>
+<div id="saved" class="saved"></div>
+<button id="lock">今すぐブラックアウト</button>
+<button id="settings">設定を開く（パスコード変更）</button>
+<script src="popup.js"></script>
+</body>
+</html>

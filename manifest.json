@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Idle Blackout Lock"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "無操作が続くと画面をブラックアウトし、パスコード入力でのみ解除できるようにします。",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "name": "Idle Blackout Lock",
+  "options_page": "options.html",
+  "permissions": [
+    "idle",
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms",
+    "contextMenus"
+  ],
+  "version": "1.0.4"
+}
